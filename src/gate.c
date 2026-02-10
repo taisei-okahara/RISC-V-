@@ -9,6 +9,7 @@ void and_gate(Signal in1, Signal in2, Signal *out1)
 void or_gate(Signal in1, Signal in2, Signal *out1)
 {
   /* Exercise 5-1: logical OR in C is || */
+  *out1 = in1 || in2; 
 }
 
 void not_gate(Signal in1, Signal *out1)
@@ -25,7 +26,17 @@ void nand_circuit(Signal in1, Signal in2, Signal *out1)
 
 void xor_circuit(Signal in1, Signal in2, Signal *out1)
 {
-  /* Exercise 5-1: Use only and_gate, or_gate, and not_gate */
+  /* Exercise 5-1: Use only and_gate(), or_gate(), and not_gate() */
+  // ¬A・B + A・¬B　を再現した
+  Signal a;
+  Signal b;
+  Signal c;
+  Signal d;
+  not_gate(in1, &a);
+  and_gate(a, in2, &b); // ¬A・B
+  not_gate(in2, &c);
+  and_gate(in1, c, &d); // A・¬B
+  or_gate(b, d, out1); 
 }
 
 void andn_gate(Signal in1[], int n, Signal *out1)
@@ -66,6 +77,13 @@ void test_gate()
 
   // Exercise 5-1
   /* OR Gate Test */
+  // a=0または1、b=0または1 の4パターンを調べている
+  for (a = 0; a <= 1; ++a) {
+    for (b = 0; b <= 1; ++b) {
+      or_gate(a, b, &out);
+      printf("OR(%d, %d) => %d\n", a, b, out);
+    }
+  }
 
   /* NOT Gate Test*/
   for (a = 0; a <= 1; ++a) {
@@ -83,5 +101,10 @@ void test_gate()
 
   // Exercise 5-1
   /* XOR Circuit Test */
-
+  for (a = 0; a <= 1; ++a) {
+    for (b = 0; b <= 1; ++b) {
+      xor_circuit(a, b, &out);
+      printf("XOR(%d, %d) => %d\n", a, b, out);
+    }
+  }
 }

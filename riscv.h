@@ -63,8 +63,8 @@ void inst_memory_set_inst(InstMemory *im, int addr, int inst);
 void data_memory_run(DataMemory *dm, Signal mem_write, Signal mem_read, Word addr, Word wdata, Word *rdata);
 
 /* Exercise 7 */
-void control_unit(Signal opcode[7], Signal *Register_write, Signal *aluop1);
-void alu_control_unit(Signal funct7[7], Signal funct3[3], Signal aluop1, Signal *ops);
+void control_unit(Signal opcode[7], Signal *Register_write, Signal *aluop1, Signal *alu_i, Signal *mem_reg, Signal *mem_write, Signal *mem_read, Signal *branch);
+void alu_control_unit(Signal funct7[7], Signal funct3[3], Signal aluop1, Signal *ops, Signal *branch);
 
 void riscv_run(RISCV *r, int inst_num);
 void riscv_init(RISCV *r, int inst[], int inst_num);
